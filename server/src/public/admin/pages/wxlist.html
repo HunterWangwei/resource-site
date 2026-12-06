@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>微信号管理</title>
+<link rel="stylesheet" href="/layui/css/layui.css" media="all">
+</head>
+<body style="padding:0;">
+<script src="/layui/layui.js"></script>
+<script>
+window.PAGE_CFG = {
+  title: '微信号管理',
+  listUrl: '/Systeam/WxList',
+  saveUrl: '/Systeam/saveWx',
+  delUrl: '/Systeam/delWx',
+  searchField: null,
+  searchPlaceholder: '',
+  addText: '新增',
+  formArea: ["500px","520px"],
+  cols: [{ field:'id', title:'ID', width:70, align:'center'  },{ field:'wx_id', title:'微信号', width:140, align:'center'  },{ field:'name', title:'备注名称', width:140, align:'center'  },{ field:'tip', title:'文案',  align:'center'  },{ field:'sort', title:'排序', width:80, align:'center'  },{ field:'status', title:'0显示1隐藏', width:110, align:'center'  }, { fixed:'right', title:'操作', width:150, align:'center', toolbar:'#opBar' }],
+  fields: [{"name":"wx_id","label":"微信号"},{"name":"name","label":"备注名称"},{"name":"image","label":"二维码图片"},{"name":"tip","label":"展示文案"},{"name":"sort","label":"排序"},{"name":"status","label":"0显示1隐藏"}]
+};
+</script>
+<script type="text/html" id="opBar">
+  <a class="layui-btn layui-btn-xs" lay-event="edit">编辑</a>
+  <a class="layui-btn layui-btn-danger layui-btn-xs" lay-event="del">删除</a>
+</script>
+<script src="/admin/common.js?v=20261205b"></script>
+</body>
+</html>

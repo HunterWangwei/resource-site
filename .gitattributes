@@ -1,0 +1,10 @@
+* text=auto
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.sql text eol=lf
+*.js text eol=lf
+*.vue text eol=lf
+*.md text eol=lf
+*.zip binary
+*.png binary
+*.jpg binary

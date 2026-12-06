@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>图库列表</title>
+<link rel="stylesheet" href="/layui/css/layui.css" media="all">
+</head>
+<body style="padding:0;">
+<script src="/layui/layui.js"></script>
+<script>
+window.PAGE_CFG = {
+  title: '图库列表',
+  listUrl: '/CMS/ForumtukuList',
+  saveUrl: '/CMS/saveForumtuku',
+  delUrl: '/CMS/delForumtuku',
+  searchField: 'FName',
+  searchPlaceholder: '标题',
+  addText: '新增',
+  formArea: ["500px","520px"],
+  cols: [{ field:'id', title:'ID', width:70, align:'center'  },{ field:'title', title:'标题', width:180, align:'center'  },{ field:'image', title:'图片',  align:'center'  },{ field:'category', title:'分类', width:100, align:'center'  },{ field:'sort', title:'排序', width:80, align:'center'  }, { fixed:'right', title:'操作', width:150, align:'center', toolbar:'#opBar' }],
+  fields: [{"name":"title","label":"标题"},{"name":"image","label":"图片地址"},{"name":"url","label":"跳转地址"},{"name":"category","label":"分类"},{"name":"forum_id","label":"所属论坛ID"},{"name":"sort","label":"排序"},{"name":"status","label":"0显示1隐藏"}]
+};
+</script>
+<script type="text/html" id="opBar">
+  <a class="layui-btn layui-btn-xs" lay-event="edit">编辑</a>
+  <a class="layui-btn layui-btn-danger layui-btn-xs" lay-event="del">删除</a>
+</script>
+<script src="/admin/common.js?v=20261205b"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>彩种列表</title>
+<link rel="stylesheet" href="/layui/css/layui.css" media="all">
+</head>
+<body style="padding:0;">
+<script src="/layui/layui.js"></script>
+<script>
+window.PAGE_CFG = {
+  title: '彩种列表',
+  listUrl: '/CMS/GameList',
+  saveUrl: '/CMS/saveGame',
+  delUrl: '/CMS/delGame',
+  searchField: 'FName',
+  searchPlaceholder: '彩种名称/编码',
+  addText: '新增',
+  formArea: ["500px","520px"],
+  cols: [{ field:'id', title:'ID', width:80, align:'center'  },{ field:'game_no', title:'编码', width:100, align:'center'  },{ field:'game_name', title:'名称', width:120, align:'center'  },{ field:'FOpenTime', title:'开奖日期',  align:'center'  },{ field:'FStartTime', title:'开始刷新', width:110, align:'center'  },{ field:'FEndTime', title:'结束刷新', width:110, align:'center'  },{ field:'sort', title:'排序', width:80, align:'center'  },{ field:'enable', title:'0显示1隐藏', width:110, align:'center'  }, { fixed:'right', title:'操作', width:150, align:'center', toolbar:'#opBar' }],
+  fields: [{"name":"game_no","label":"编码"},{"name":"game_name","label":"名称"},{"name":"FOpenTime","label":"开奖日期"},{"name":"FStartTime","label":"开始刷新"},{"name":"FEndTime","label":"结束刷新"},{"name":"sort","label":"排序(小靠前)"},{"name":"enable","label":"0显示1隐藏"},{"name":"api_url","label":"采集源URL"}]
+};
+</script>
+<script type="text/html" id="opBar">
+  <a class="layui-btn layui-btn-xs" lay-event="edit">编辑</a>
+  <a class="layui-btn layui-btn-danger layui-btn-xs" lay-event="del">删除</a>
+</script>
+<script src="/admin/common.js?v=20261205b"></script>
+</body>
+</html>

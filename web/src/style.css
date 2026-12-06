@@ -1,0 +1,70 @@
+:root {
+  --primary: #1abb77;
+  --primary-dark: #10c366;
+  --red: #d21e1e;
+  --blue: #2196f3;
+  --green: #10c366;
+  --bg: #f5f5f5;
+  --text: #333;
+  --text-light: #999;
+  --border: #eee;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: "Microsoft Yahei", PingFangTC-Regular, sans-serif;
+  background: #f5f5f5;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app { min-height: 100%; }
+
+a { text-decoration: none; color: inherit; }
+ul, ol { list-style: none; }
+img { max-width: 100%; }
+
+/* 移动端容器：居中，max-width 720px（与原站一致） */
+.layout-container {
+  max-width: 720px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: #f5f5f5;
+  position: relative;
+}
+
+/* 皮肤主题 */
+.theme-bb111 { --primary: #1abb77; }
+.theme-bb222 { --primary: #2196f3; }
+.theme-bb333 { --primary: #e91e63; }
+.theme-bb444 { --primary: #9c27b0; }
+.theme-bb555 { --primary: #ff6a00; }
+.theme-bb666 { --primary: #e53935; }
+
+/* 红蓝绿波色 */
+.red { color: #d21e1e; }
+.blue { color: #2196f3; }
+.green { color: #10c366; }
+
+/* 通用 */
+.empty { text-align: center; color: #999; padding: 40px 0; font-size: 14px; }
+.loading { text-align: center; color: #999; padding: 30px 0; }
+.card {
+  background: #fff;
+  border-radius: 8px;
+  margin: 8px;
+  padding: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.section-title {
+  font-size: 15px;
+  font-weight: 700;
+  padding-left: 8px;
+  border-left: 3px solid var(--primary);
+  margin-bottom: 10px;
+  color: #333;
+}

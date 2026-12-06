@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>开奖数据</title>
+<link rel="stylesheet" href="/layui/css/layui.css" media="all">
+</head>
+<body style="padding:0;">
+<div style="padding:10px 20px 0;display:flex;align-items:center;gap:10px;">
+  <select id="gameSelect" class="layui-select" style="height:38px;padding:0 10px;border:1px solid #eee;border-radius:2px;">
+    <option value="">全部彩种</option>
+  </select>
+  <input type="text" id="periodInput" placeholder="期号" class="layui-input" style="width:160px;">
+  <button class="layui-btn layui-btn-normal" id="btnSearch">搜索</button>
+  <button class="layui-btn" id="btnSync" style="margin-left:auto;">同步开奖</button>
+</div>
+<table id="crudTable" lay-filter="crudTable" style="margin:10px 20px;"></table>
+
+<script src="/layui/layui.js"></script>
+<script>
+layui.use(['table','layer'], function(){
+  var table = layui.table, layer = layui.layer, $ = layui.$;
+
+  // 加载彩种下拉
+  $.get('/CMS/getGameNo', function(res){
+    var list = (res && res.data) || [];
+    list.forEach(function(g){
+      $('#gameSelect').append('<option value="'+g.game_no+'">'+g.game_name+'</option>');
+    });
+  });
+
+  table.render({
+    elem: '#crudTable',
+    url: '/CMS/OpenDataList',
+    method: 'get',
+    where: function(){
+      return { gameNo: $('#gameSelect').val() || '', actionNo: $('#periodInput').val() || '' };
+    },
+    page: true,
+    limit: 30,
+    cols: [[
+      { field:'id', title:'ID', width:70, align:'center' },
+      { field:'game_name', title:'彩种', width:110, align:'center' },
+      { field:'action_no', title:'期号', width:100, align:'center' },
+      { field:'lottery_no', title:'开奖号码（双击修改）', width:240, align:'center', edit:'text' },
+      { field:'action_time', title:'开奖时间（双击修改）', width:190, align:'center', edit:'text' },
+      { field:'states', title:'状态', width:90, align:'center' },
+      { fixed:'right', title:'操作', width:100, align:'center', toolbar:'#opBar' }
+    ]]
+  });
+
+  // 行内编辑保存
+  table.on('edit(crudTable)', function(obj){
+    var field = obj.field, value = obj.value, data = obj.data;
+    // 字段映射：lottery_no -> lotteryNo, action_time -> actionTime
+    var map = { lottery_no:'lotteryNo', action_time:'actionTime', action_no:'actionNo', states:'states' };
+    var apiField = map[field];
+    if(!apiField){ return; }
+    $.post('/CMS/updateFData', { FID: data.id, Ffield: apiField, Fvalue: value }, function(res){
+      if(res && res.code === 0){ layer.msg('已保存', {icon:1, time:800}); }
+      else { layer.msg((res&&res.msg)||'保存失败', {icon:2}); }
+    });
+  });
+
+  // 搜索
+  $('#btnSearch').on('click', function(){ table.reload('crudTable'); });
+  $('#gameSelect').on('change', function(){ table.reload('crudTable'); });
+
+  // 同步开奖
+  $('#btnSync').on('click', function(){
+    var gameNo = $('#gameSelect').val() || '';
+    var loading = layer.load(1);
+    $.post('/CMS/syncOpenData', { gameNo: gameNo }, function(res){
+      layer.close(loading);
+      layer.msg((res && res.msg) || '同步完成', {icon:1});
+      table.reload('crudTable');
+    }).fail(function(){
+      layer.close(loading);
+      layer.msg('同步失败', {icon:2});
+    });
+  });
+});
+</script>
+<script type="text/html" id="opBar">
+  <a class="layui-btn layui-btn-danger layui-btn-xs" lay-event="del">删除</a>
+</script>
+<script>
+// 删除事件（开奖数据只读，仅支持删除）
+layui.use(['table','layer'], function(){
+  var table = layui.table, layer = layui.layer, $ = layui.$;
+  table.on('tool(crudTable)', function(obj){
+    if(obj.event === 'del'){
+      layer.confirm('确认删除该条开奖数据？', function(idx){
+        $.post('/CMS/DelData', { id: obj.data.id }, function(res){
+          if(res && res.code === 0){ layer.msg('删除成功',{icon:1}); table.reload('crudTable'); }
+          else layer.msg((res&&res.msg)||'删除失败',{icon:2});
+        });
+        layer.close(idx);
+      });
+    }
+  });
+});
+</script>
+</body>
+</html>

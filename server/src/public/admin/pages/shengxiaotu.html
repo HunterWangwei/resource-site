@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>年份生肖图</title>
+<link rel="stylesheet" href="/layui/css/layui.css" media="all">
+</head>
+<body style="padding:0;">
+<script src="/layui/layui.js"></script>
+<script>
+window.PAGE_CFG = {
+  title: '年份生肖图',
+  listUrl: '/Systeam/shengxiaotuList',
+  saveUrl: '/Systeam/saveYearZodiac',
+  delUrl: '/Systeam/delYearZodiac',
+  searchField: null,
+  searchPlaceholder: '',
+  addText: '新增',
+  formArea: ["500px","520px"],
+  cols: [{ field:'id', title:'ID', width:70, align:'center'  },{ field:'year', title:'年份', width:120, align:'center'  },{ field:'zodiac', title:'生肖', width:120, align:'center'  },{ field:'image', title:'生肖图',  align:'center'  },{ field:'sort', title:'排序', width:80, align:'center'  }, { fixed:'right', title:'操作', width:150, align:'center', toolbar:'#opBar' }],
+  fields: [{"name":"year","label":"年份"},{"name":"zodiac","label":"生肖"},{"name":"image","label":"生肖图地址"},{"name":"sort","label":"排序"}]
+};
+</script>
+<script type="text/html" id="opBar">
+  <a class="layui-btn layui-btn-xs" lay-event="edit">编辑</a>
+  <a class="layui-btn layui-btn-danger layui-btn-xs" lay-event="del">删除</a>
+</script>
+<script src="/admin/common.js?v=20261205b"></script>
+</body>
+</html>

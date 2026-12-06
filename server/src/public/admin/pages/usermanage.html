@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>用户列表</title>
+<link rel="stylesheet" href="/layui/css/layui.css" media="all">
+</head>
+<body style="padding:0;">
+<script src="/layui/layui.js"></script>
+<script>
+window.PAGE_CFG = {
+  title: '用户列表',
+  listUrl: '/Systeam/UserList',
+  saveUrl: '/Systeam/saveUser',
+  delUrl: '/Systeam/delUser',
+  searchField: 'FName',
+  searchPlaceholder: '用户名/昵称',
+  addText: '新增',
+  formArea: ["500px","520px"],
+  cols: [{ field:'id', title:'ID', width:70, align:'center'  },{ field:'username', title:'用户名', width:130, align:'center'  },{ field:'nickname', title:'昵称', width:130, align:'center'  },{ field:'security_code', title:'安全码', width:130, align:'center'  },{ field:'role', title:'角色', width:90, align:'center'  },{ field:'status', title:'0启用1禁用', width:100, align:'center'  },{ field:'last_login_time', title:'最后登录', width:170, align:'center'  }, { fixed:'right', title:'操作', width:150, align:'center', toolbar:'#opBar' }],
+  fields: [{"name":"username","label":"用户名"},{"name":"password","label":"密码(留空不改)"},{"name":"nickname","label":"昵称"},{"name":"security_code","label":"安全码"},{"name":"role","label":"角色(1管理员)"},{"name":"status","label":"0启用1禁用"}]
+};
+</script>
+<script type="text/html" id="opBar">
+  <a class="layui-btn layui-btn-xs" lay-event="edit">编辑</a>
+  <a class="layui-btn layui-btn-danger layui-btn-xs" lay-event="del">删除</a>
+</script>
+<script src="/admin/common.js?v=20261205b"></script>
+</body>
+</html>

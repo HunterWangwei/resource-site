@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>同步开奖</title>
+<link rel="stylesheet" href="/layui/css/layui.css" media="all">
+</head>
+<body style="padding:0;">
+
+<div style="padding:12px 20px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+  <button class="layui-btn" id="btnSyncAll">全部同步</button>
+  <button class="layui-btn layui-btn-normal" id="btnManual">手动录入开奖</button>
+  <button class="layui-btn layui-btn-primary" id="btnAddGame">新增彩种</button>
+  <span style="margin-left:auto;font-size:12px;color:#999;">说明：先配置彩种的「采集源URL」，再点行内「同步」或「全部同步」</span>
+</div>
+
+<table id="gameTable" lay-filter="gameTable" style="margin:10px 20px;"></table>
+
+<script src="/layui/layui.js"></script>
+<script>
+layui.use(['table','layer','form'], function(){
+  var table = layui.table, layer = layui.layer, $ = layui.$;
+
+  function renderTable(){
+    table.render({
+      elem: '#gameTable',
+      url: '/CMS/GameList',
+      method: 'get',
+      page: true,
+      limit: 20,
+      cols: [[
+        { field:'id', title:'ID', width:70, align:'center' },
+        { field:'game_no', title:'编码', width:100, align:'center' },
+        { field:'game_name', title:'名称', width:130, align:'center', edit:'text' },
+        { field:'api_url', title:'采集源URL（双击修改）', minWidth:220, align:'center', edit:'text' },
+        { field:'FOpenTime', title:'开奖时间说明', width:170, align:'center', edit:'text' },
+        { field:'enable', title:'0显示1隐藏', width:110, align:'center', edit:'text' },
+        { fixed:'right', title:'操作', width:220, align:'center', toolbar:'#bar' }
+      ]]
+    });
+  }
+  renderTable();
+
+  // 行内编辑保存
+  table.on('edit(gameTable)', function(obj){
+    var map = { game_no:'gameNo', game_name:'gameName', api_url:'api_url', FOpenTime:'FOpenTime', enable:'enable', sort:'sort' };
+    var apiField = map[obj.field];
+    if(!apiField) return;
+    $.post('/CMS/updateFGames', { FID: obj.data.id, Ffield: apiField, Fvalue: obj.value }, function(res){
+      if(res && res.code === 0){ layer.msg('已保存', {icon:1, time:800}); }
+      else { layer.msg((res&&res.msg)||'保存失败', {icon:2}); }
+    });
+  });
+
+  // 行内操作：同步 / 编辑 / 删除
+  table.on('tool(gameTable)', function(obj){
+    var d = obj.data;
+    if(obj.event === 'sync'){
+      doSync(d.game_no);
+    } else if(obj.event === 'edit'){
+      openGameForm(d);
+    } else if(obj.event === 'del'){
+      layer.confirm('确认删除该彩种？', function(idx){
+        $.post('/CMS/delGame', { id: d.id }, function(res){
+          if(res && res.code === 0){ layer.msg('删除成功',{icon:1}); table.reload('gameTable'); }
+          else layer.msg((res&&res.msg)||'删除失败',{icon:2});
+        });
+        layer.close(idx);
+      });
+    }
+  });
+
+  // 执行同步
+  function doSync(gameNo){
+    var loading = layer.load(1);
+    $.post('/CMS/syncOpenData', { gameNo: gameNo || '' }, function(res){
+      layer.close(loading);
+      layer.msg((res && res.msg) || '同步完成', {icon:1});
+      table.reload('gameTable');
+    }).fail(function(){
+      layer.close(loading);
+      layer.msg('同步请求失败', {icon:2});
+    });
+  }
+
+  $('#btnSyncAll').on('click', function(){
+    layer.confirm('将同步所有已配置采集源的彩种，确认？', function(idx){
+      layer.close(idx);
+      doSync('');
+    });
+  });
+
+  // 新增/编辑彩种弹窗
+  function openGameForm(d){
+    var v = d || {};
+    var html = '<form class="layui-form" style="padding:20px;">' +
+      '<div class="layui-form-item"><label class="layui-form-label">编码</label><div class="layui-input-block"><input name="game_no" value="'+(v.game_no||'')+'" class="layui-input"></div></div>' +
+      '<div class="layui-form-item"><label class="layui-form-label">名称</label><div class="layui-input-block"><input name="game_name" value="'+(v.game_name||'')+'" class="layui-input"></div></div>' +
+      '<div class="layui-form-item"><label class="layui-form-label">采集源URL</label><div class="layui-input-block"><input name="api_url" value="'+(v.api_url||'')+'" class="layui-input" placeholder="返回JSON的开奖接口地址"></div></div>' +
+      '<div class="layui-form-item"><label class="layui-form-label">开奖说明</label><div class="layui-input-block"><input name="FOpenTime" value="'+(v.FOpenTime||'')+'" class="layui-input"></div></div>' +
+      '<div class="layui-form-item"><label class="layui-form-label">开始刷新</label><div class="layui-input-block"><input name="FStartTime" value="'+(v.FStartTime||'')+'" class="layui-input"></div></div>' +
+      '<div class="layui-form-item"><label class="layui-form-label">结束刷新</label><div class="layui-input-block"><input name="FEndTime" value="'+(v.FEndTime||'')+'" class="layui-input"></div></div>' +
+      '<div class="layui-form-item"><label class="layui-form-label">排序</label><div class="layui-input-block"><input name="sort" value="'+(v.sort!==undefined?v.sort:0)+'" class="layui-input"></div></div>' +
+      '<div class="layui-form-item"><label class="layui-form-label">0显示1隐藏</label><div class="layui-input-block"><input name="enable" value="'+(v.enable!==undefined?v.enable:0)+'" class="layui-input"></div></div>' +
+      '</form>';
+    layer.open({
+      type:1, title: d?'编辑彩种':'新增彩种', area:['520px','560px'], content: html,
+      btn:['保存','取消'],
+      yes:function(index){
+        var fd = {};
+        var $lay = $('#layui-layer'+index);
+        if(!$lay.length) $lay = $('.layui-layer').last();
+        $lay.find('form [name]').each(function(){ fd[$(this).attr('name')] = $(this).val(); });
+        if(d && d.id) fd.id = d.id;
+        $.post('/CMS/saveGame', fd, function(res){
+          if(res && res.code === 0){ layer.msg('保存成功',{icon:1}); layer.close(index); table.reload('gameTable'); }
+          else layer.msg((res&&res.msg)||'保存失败',{icon:2});
+        }).fail(function(){ layer.msg('网络错误',{icon:2}); });
+      }
+    });
+  }
+
+  $('#btnAddGame').on('click', function(){ openGameForm(null); });
+
+  // 手动录入开奖弹窗
+  $('#btnManual').on('click', function(){
+    var html = '<form class="layui-form" style="padding:20px;">' +
+      '<div class="layui-form-item"><label class="layui-form-label">彩种编码</label><div class="layui-input-block"><input name="game_no" id="mGameNo" value="hk6" class="layui-input" placeholder="如 hk6 / am6"></div></div>' +
+      '<div class="layui-form-item"><label class="layui-form-label">期号</label><div class="layui-input-block"><input name="action_no" id="mActionNo" class="layui-input" placeholder="如 2026128"></div></div>' +
+      '<div class="layui-form-item"><label class="layui-form-label">开奖号码</label><div class="layui-input-block"><input name="lottery_no" id="mLotteryNo" class="layui-input" placeholder="如 06,01,03,17,02,10,46（最后一个是特码）"></div></div>' +
+      '<div class="layui-form-item"><label class="layui-form-label">开奖时间</label><div class="layui-input-block"><input name="action_time" id="mActionTime" class="layui-input" placeholder="如 2026-12-05 21:30:00"></div></div>' +
+      '</form>';
+    layer.open({
+      type:1, title:'手动录入开奖数据', area:['560px','400px'], content: html,
+      btn:['保存','取消'],
+      yes:function(index){
+        var fd = {};
+        var $lay = $('#layui-layer'+index);
+        if(!$lay.length) $lay = $('.layui-layer').last();
+        $lay.find('form [name]').each(function(){ fd[$(this).attr('name')] = $(this).val(); });
+        // 自动补当前时间
+        if(!fd.action_time){ fd.action_time = new Date().toISOString().slice(0,19).replace('T',' '); }
+        $.post('/CMS/saveOpenData', fd, function(res){
+          if(res && res.code === 0){ layer.msg(res.msg||'保存成功',{icon:1}); layer.close(index); }
+          else layer.msg((res&&res.msg)||'保存失败',{icon:2});
+        }).fail(function(){ layer.msg('网络错误',{icon:2}); });
+      }
+    });
+  });
+});
+</script>
+
+<script type="text/html" id="bar">
+  <a class="layui-btn layui-btn-xs layui-btn-normal" lay-event="sync">同步</a>
+  <a class="layui-btn layui-btn-xs" lay-event="edit">编辑</a>
+  <a class="layui-btn layui-btn-danger layui-btn-xs" lay-event="del">删除</a>
+</script>
+</body>
+</html>

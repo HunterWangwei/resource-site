@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>访客IP分析</title>
+<link rel="stylesheet" href="/layui/css/layui.css" media="all">
+</head>
+<body style="padding:0;">
+<script src="/layui/layui.js"></script>
+<script>
+window.PAGE_CFG = {
+  title: '访客IP分析',
+  listUrl: '/Traffic/TrafficIpList',
+  saveUrl: '/Traffic/saveIPBan',
+  delUrl: '/Traffic/delIPBan',
+  searchField: null,
+  searchPlaceholder: '',
+  addText: '新增',
+  formArea: ["500px","520px"],
+  cols: [{ field:'ip', title:'IP', width:160, align:'center'  },{ field:'visit_count', title:'访问次数', width:120, align:'center'  },{ field:'last_time', title:'最后访问', width:170, align:'center'  }, { fixed:'right', title:'操作', width:150, align:'center', toolbar:'#opBar' }],
+  fields: []
+};
+</script>
+<script type="text/html" id="opBar">
+  <a class="layui-btn layui-btn-xs" lay-event="edit">编辑</a>
+  <a class="layui-btn layui-btn-danger layui-btn-xs" lay-event="del">删除</a>
+</script>
+<script src="/admin/common.js?v=20261205b"></script>
+</body>
+</html>

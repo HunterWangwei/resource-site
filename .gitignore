@@ -1,0 +1,36 @@
+# 依赖
+node_modules/
+.pnpm-store/
+
+# 构建产物
+dist/
+web/dist/
+*.local
+
+# 便携版数据库工具与数据（体积大，不入库）
+_tools/
+*.frm
+*.ibd
+*.MYD
+*.MYI
+
+# 快照压缩包
+*.zip
+
+# 日志与临时文件
+*.log
+logs/
+npm-debug.log*
+yarn-error.log*
+.vite/
+.DS_Store
+Thumbs.db
+
+# 编辑器
+.idea/
+.vscode/
+*.swp
+
+# 环境变量（可能含密钥）
+.env
+.env.*

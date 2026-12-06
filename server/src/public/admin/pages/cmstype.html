@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>类目管理</title>
+<link rel="stylesheet" href="/layui/css/layui.css" media="all">
+</head>
+<body style="padding:0;">
+<script src="/layui/layui.js"></script>
+<script>
+window.PAGE_CFG = {
+  title: '类目管理',
+  listUrl: '/Systeam/CMSTypeList',
+  saveUrl: '/Systeam/saveCMSType',
+  delUrl: '/Systeam/delCMSType',
+  searchField: 'FName',
+  searchPlaceholder: '类目名称',
+  addText: '新增',
+  formArea: ["500px","520px"],
+  cols: [{ field:'id', title:'ID', width:70, align:'center'  },{ field:'parent_id', title:'父级ID', width:90, align:'center'  },{ field:'type_no', title:'类型编号', width:90, align:'center'  },{ field:'name', title:'名称', width:200, align:'center'  },{ field:'sort', title:'排序', width:80, align:'center'  },{ field:'status', title:'0启用1停用', width:110, align:'center'  }, { fixed:'right', title:'操作', width:150, align:'center', toolbar:'#opBar' }],
+  fields: [{"name":"parent_id","label":"父级ID(0顶级)"},{"name":"type_no","label":"类型编号"},{"name":"name","label":"名称"},{"name":"sort","label":"排序"},{"name":"status","label":"0启用1停用"}]
+};
+</script>
+<script type="text/html" id="opBar">
+  <a class="layui-btn layui-btn-xs" lay-event="edit">编辑</a>
+  <a class="layui-btn layui-btn-danger layui-btn-xs" lay-event="del">删除</a>
+</script>
+<script src="/admin/common.js?v=20261205b"></script>
+</body>
+</html>

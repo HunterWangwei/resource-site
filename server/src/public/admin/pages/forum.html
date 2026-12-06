@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>论坛导航管理</title>
+<link rel="stylesheet" href="/layui/css/layui.css" media="all">
+</head>
+<body style="padding:0;">
+<script src="/layui/layui.js"></script>
+<script>
+window.PAGE_CFG = {
+  title: '论坛导航管理',
+  listUrl: '/CMS/ForumList',
+  saveUrl: '/CMS/saveForum',
+  delUrl: '/CMS/delForum',
+  searchField: 'FName',
+  searchPlaceholder: '论坛名称',
+  addText: '新增论坛',
+  formArea: ['500px','520px'],
+  cols: [
+    { field:'id', title:'ID', width:70 },
+    { field:'name', title:'论坛名称', width:140 },
+    { field:'url', title:'跳转地址' },
+    { field:'category', title:'分类', width:90 },
+    { field:'desc', title:'描述', width:140 },
+    { field:'sort', title:'排序(小靠前)', width:110 },
+    { field:'status', title:'0显示1隐藏', width:100 },
+    { fixed:'right', title:'操作', width:150, align:'center', toolbar:'#opBar' }
+  ],
+  fields: [
+    {name:'name',label:'论坛名称'},
+    {name:'url',label:'跳转地址'},
+    {name:'icon',label:'图标地址'},
+    {name:'desc',label:'描述'},
+    {name:'category',label:'分类(论坛/图库/资料/官网/资讯)'},
+    {name:'sort',label:'排序(小靠前)'},
+    {name:'status',label:'0显示1隐藏'}
+  ]
+};
+</script>
+<script type="text/html" id="opBar">
+  <a class="layui-btn layui-btn-xs" lay-event="edit">编辑</a>
+  <a class="layui-btn layui-btn-danger layui-btn-xs" lay-event="del">删除</a>
+</script>
+<script src="/admin/common.js?v=20261205b"></script>
+</body>
+</html>

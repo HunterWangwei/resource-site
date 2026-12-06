@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>谷歌验证器</title>
+<link rel="stylesheet" href="/layui/css/layui.css" media="all">
+</head>
+<body style="padding:30px;">
+<div class="layui-card" style="max-width:520px;">
+  <div class="layui-card-header">谷歌验证器设置</div>
+  <div class="layui-card-body">
+    <div class="layui-form">
+      <div class="layui-form-item">
+        <label class="layui-form-label">验证密钥</label>
+        <div class="layui-input-block"><input id="secret" class="layui-input" placeholder="Base32 密钥"></div>
+      </div>
+      <div class="layui-form-item">
+        <div class="layui-input-block"><button class="layui-btn" id="btnSave">保存</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="/layui/layui.js"></script>
+<script>
+layui.use(['layer'], function(){
+  var $ = layui.$, layer = layui.layer;
+  $.get('/Systeam/GoogleAuthInfo', function(res){
+    if(res && res.data){ $('#secret').val(res.data.google_secret||''); }
+  });
+  $('#btnSave').on('click', function(){
+    $.post('/Systeam/saveGoogleAuth', {secret:$('#secret').val()}, function(res){
+      if(res && res.code===0) layer.msg('保存成功',{icon:1}); else layer.msg((res&&res.msg)||'保存失败',{icon:2});
+    });
+  });
+});
+</script>
+</body>
+</html>

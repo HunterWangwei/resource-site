@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>机器人</title>
+<link rel="stylesheet" href="/layui/css/layui.css" media="all">
+</head>
+<body style="padding:0;">
+<script src="/layui/layui.js"></script>
+<script>
+window.PAGE_CFG = {
+  title: '机器人',
+  listUrl: '/Systeam/RobotList',
+  saveUrl: '/Systeam/saveRobot',
+  delUrl: '/Systeam/delRobot',
+  searchField: null,
+  searchPlaceholder: '',
+  addText: '新增',
+  formArea: ["500px","520px"],
+  cols: [{ field:'id', title:'ID', width:70, align:'center'  },{ field:'bot_token', title:'Bot Token',  align:'center'  },{ field:'chat_id', title:'Chat ID', width:150, align:'center'  },{ field:'enable', title:'0关1开', width:90, align:'center'  },{ field:'remark', title:'备注',  align:'center'  }, { fixed:'right', title:'操作', width:150, align:'center', toolbar:'#opBar' }],
+  fields: [{"name":"bot_token","label":"Bot Token"},{"name":"chat_id","label":"Chat ID"},{"name":"enable","label":"0关1开"},{"name":"remark","label":"备注"}]
+};
+</script>
+<script type="text/html" id="opBar">
+  <a class="layui-btn layui-btn-xs" lay-event="edit">编辑</a>
+  <a class="layui-btn layui-btn-danger layui-btn-xs" lay-event="del">删除</a>
+</script>
+<script src="/admin/common.js?v=20261205b"></script>
+</body>
+</html>

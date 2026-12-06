@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>开奖时间</title>
+<link rel="stylesheet" href="/layui/css/layui.css" media="all">
+</head>
+<body style="padding:0;">
+<script src="/layui/layui.js"></script>
+<script>
+window.PAGE_CFG = {
+  title: '开奖时间',
+  listUrl: '/CMS/OpenTimeList',
+  saveUrl: '/CMS/saveOpenTime',
+  delUrl: '/CMS/delOpenTime',
+  searchField: null,
+  searchPlaceholder: '',
+  addText: '新增',
+  formArea: ["500px","520px"],
+  cols: [{ field:'id', title:'ID', width:70, align:'center'  },{ field:'game_no', title:'彩种编码', width:100, align:'center'  },{ field:'game_name', title:'彩种名称', width:120, align:'center'  },{ field:'week_day', title:'开奖星期',  align:'center'  },{ field:'open_time', title:'开奖时间',  align:'center'  },{ field:'sort', title:'排序', width:80, align:'center'  }, { fixed:'right', title:'操作', width:150, align:'center', toolbar:'#opBar' }],
+  fields: [{"name":"game_no","label":"彩种编码"},{"name":"game_name","label":"彩种名称"},{"name":"week_day","label":"开奖星期"},{"name":"open_time","label":"开奖时间"},{"name":"sort","label":"排序"}]
+};
+</script>
+<script type="text/html" id="opBar">
+  <a class="layui-btn layui-btn-xs" lay-event="edit">编辑</a>
+  <a class="layui-btn layui-btn-danger layui-btn-xs" lay-event="del">删除</a>
+</script>
+<script src="/admin/common.js?v=20261205b"></script>
+</body>
+</html>

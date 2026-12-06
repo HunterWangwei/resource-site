@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>主页手动资料</title>
+<link rel="stylesheet" href="/layui/css/layui.css" media="all">
+</head>
+<body style="padding:0;">
+<script src="/layui/layui.js"></script>
+<script>
+window.PAGE_CFG = {
+  title: '主页手动资料',
+  listUrl: '/CMS/CMSList',
+  saveUrl: '/CMS/saveCMS',
+  delUrl: '/CMS/delCMS',
+  searchField: 'actionNo',
+  searchPlaceholder: '期号',
+  addText: '新增',
+  formArea: ["600px","560px"],
+  cols: [{ field:'id', title:'ID', width:70, align:'center'  },{ field:'type_name', title:'类型名称', width:140, align:'center'  },{ field:'action_no', title:'期号', width:110, align:'center'  },{ field:'title', title:'标题',  align:'center'  },{ field:'author', title:'作者', width:100, align:'center'  }, { fixed:'right', title:'操作', width:150, align:'center', toolbar:'#opBar' }],
+  fields: [{"name":"type_no","label":"类型编号"},{"name":"type_name","label":"类型名称"},{"name":"action_no","label":"期号"},{"name":"title","label":"标题"},{"name":"content","label":"内容","type":"textarea"},{"name":"image","label":"图片地址"}]
+};
+</script>
+<script type="text/html" id="opBar">
+  <a class="layui-btn layui-btn-xs" lay-event="edit">编辑</a>
+  <a class="layui-btn layui-btn-danger layui-btn-xs" lay-event="del">删除</a>
+</script>
+<script src="/admin/common.js?v=20261205b"></script>
+</body>
+</html>

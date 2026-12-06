@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>欢迎</title>
+  <link rel="stylesheet" href="/layui/css/layui.css" media="all">
+</head>
+<body style="padding:20px;background:#f2f2f2;">
+<div class="layui-row layui-col-space15">
+  <div class="layui-col-md4">
+    <div class="layui-card"><div class="layui-card-header">系统信息</div><div class="layui-card-body" id="sysInfo">加载中...</div></div>
+  </div>
+  <div class="layui-col-md4">
+    <div class="layui-card"><div class="layui-card-header">基础信息</div><div class="layui-card-body" id="baseInfo">加载中...</div></div>
+  </div>
+  <div class="layui-col-md4">
+    <div class="layui-card"><div class="layui-card-header">服务器状态</div><div class="layui-card-body" id="srvStatus">加载中...</div></div>
+  </div>
+</div>
+<script src="/layui/layui.js"></script>
+<script>
+layui.use(['element'], function(){
+  var $ = layui.$;
+  $.getJSON('/api/user/getSysInfo', function(res){
+    var c = (res && res.data) || {};
+    $('#baseInfo').html('网站名称：'+(c.FSiteName||'-')+'<br>网站地址：'+(c.FSiteURL||'-')+'<br>维护状态：'+(c.Websitestatus==1?'维护中':'正常'));
+  });
+  $('#sysInfo').html('Node.js 运行环境<br>当前时间：'+new Date().toLocaleString());
+  fetch('/Home/GetProgramRunTime').then(r=>r.text()).then(function(t){
+    $('#srvStatus').html('程序已运行：'+t+' 秒<br>登录账号：'+ (document.cookie ? '已登录' : '-'));
+  });
+});
+</script>
+</body>
+</html>

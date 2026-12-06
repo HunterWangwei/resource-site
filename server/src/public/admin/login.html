@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>后台管理系统</title>
+  <meta name="renderer" content="webkit">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/layui/css/layui.css" media="all">
+  <style>
+    body { background: #232c35; margin:0; padding:0; min-height:100vh; font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; }
+    .login-wrapper{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;}
+    .login-box{background:rgba(255,255,255,0.95);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,0.15);width:100%;max-width:420px;overflow:hidden;}
+    .login-header{background:#34373b;color:#fff;padding:30px 20px;text-align:center;}
+    .login-header h1{margin:0 0 10px;font-size:26px;letter-spacing:1px;}
+    .login-header p{margin:4px 0;font-size:13px;opacity:0.9;}
+    .login-body{padding:30px 35px;}
+    .layui-form-item{margin-bottom:22px;position:relative;}
+    .layui-input{height:48px;padding-left:45px;border-radius:10px;border:2px solid #e6e6e6;font-size:15px;}
+    .layui-input:focus{border-color:#009688;box-shadow:0 8px 25px rgba(0,150,136,0.15);}
+    .input-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#999;font-size:18px;z-index:2;pointer-events:none;}
+    .btn-login{width:100%;height:48px;border:none;border-radius:10px;background:linear-gradient(45deg,#009688,#5FB878);color:#fff;font-size:16px;font-weight:600;cursor:pointer;}
+    .btn-login:hover{transform:translateY(-2px);box-shadow:0 12px 25px rgba(0,150,136,0.3);}
+    .btn-login:disabled{opacity:0.7;cursor:not-allowed;transform:none;}
+    .remember-row{display:flex;align-items:center;gap:8px;margin-bottom:18px;}
+    .pwd-toggle{position:absolute;right:14px;top:50%;transform:translateY(-50%);cursor:pointer;color:#999;font-size:18px;z-index:10;}
+    .step-tip{font-size:14px;color:#FF5722;font-weight:bold;margin-bottom:15px;display:block;text-align:center;}
+    .login-footer{text-align:center;padding:20px 0;font-size:13px;color:#999;width:100%;}
+  </style>
+</head>
+<body>
+<div class="login-wrapper">
+  <div class="login-box">
+    <div class="login-header">
+      <h1>后台管理系统</h1>
+      <p>嘉诚科技 · 多合一系统</p>
+    </div>
+    <div class="login-body">
+      <div id="step1">
+        <div class="layui-form-item">
+          <i class="layui-icon layui-icon-username input-icon"></i>
+          <input type="text" id="uName" placeholder="用户名" autocomplete="username" class="layui-input">
+        </div>
+        <div class="layui-form-item" style="position:relative;">
+          <i class="layui-icon layui-icon-password input-icon"></i>
+          <input type="password" id="uPwd" placeholder="密码" autocomplete="current-password" class="layui-input" style="padding-right:50px;">
+          <span class="pwd-toggle" id="pwdToggle">👁</span>
+        </div>
+        <div class="remember-row">
+          <input type="checkbox" id="remember" style="width:16px;height:16px;cursor:pointer;margin:0;">
+          <label for="remember" style="cursor:pointer;font-size:14px;color:#666;margin:0;">记住密码</label>
+        </div>
+        <button class="btn-login" id="btnStep1">下一步</button>
+      </div>
+      <div id="step2" style="display:none;">
+        <span class="step-tip" id="step2Tip">请输入安全码</span>
+        <div class="layui-form-item" id="securityCodeBox">
+          <i class="layui-icon layui-icon-vercode input-icon"></i>
+          <input type="text" id="SecurityCode" placeholder="请输入固定安全码" autocomplete="off" class="layui-input">
+        </div>
+        <div class="layui-form-item" id="googleCodeBox" style="display:none;">
+          <i class="layui-icon layui-icon-vercode input-icon"></i>
+          <input type="text" id="GoogleCode" placeholder="请输入 6 位谷歌验证码" autocomplete="off" maxlength="6" class="layui-input">
+        </div>
+        <button class="btn-login" id="btnStep2">进入系统</button>
+        <button class="layui-btn layui-btn-primary layui-btn-fluid" id="btnBack" style="margin-top:10px;border-radius:10px;">返回上一步</button>
+      </div>
+    </div>
+    <div class="login-footer">© 2026 嘉诚科技 · 后台管理系统</div>
+  </div>
+</div>
+<script src="/layui/layui.js"></script>
+<script>
+layui.use(['layer'], function(){
+  var $ = layui.$, layer = layui.layer;
+  var tempUser = { uName:'', uPwd:'' };
+  var pwdVisible = false;
+  $('#pwdToggle').on('click', function(){
+    pwdVisible = !pwdVisible;
+    $('#uPwd').attr('type', pwdVisible ? 'text' : 'password');
+    $(this).text(pwdVisible ? '👁‍🗨' : '👁');
+  });
+  (function loadSaved(){
+    if(localStorage.getItem('rememberLogin') === 'true'){
+      $('#uName').val(localStorage.getItem('savedUsername')||'');
+      $('#uPwd').val(localStorage.getItem('savedPassword')||'');
+      $('#SecurityCode').val(localStorage.getItem('savedSecurityCode')||'');
+      $('#remember').prop('checked', true);
+    }
+  })();
+  $('#btnStep1').on('click', function(){
+    var uName = $('#uName').val().trim(), uPwd = $('#uPwd').val().trim();
+    if(!uName){ layer.msg('请输入用户名',{icon:0}); return; }
+    if(!uPwd){ layer.msg('请输入密码',{icon:0}); return; }
+    var $btn=$(this); $btn.prop('disabled',true).text('验证中...');
+    $.post('/Home/CheckLoginStep1', {uName:uName,uPwd:uPwd}, function(res){
+      $btn.prop('disabled',false).text('下一步');
+      if(res==='GOOGLE'){
+        tempUser.uName=uName; tempUser.uPwd=uPwd;
+        $('#step1').hide(); $('#step2').show();
+        $('#step2Tip').text('为了您的账号安全，请输入手机上的谷歌验证码');
+        $('#securityCodeBox').hide(); $('#googleCodeBox').show(); $('#GoogleCode').focus();
+      } else if(res==='SECURITY'){
+        tempUser.uName=uName; tempUser.uPwd=uPwd;
+        $('#step1').hide(); $('#step2').show();
+        $('#step2Tip').text('请输入您的专属安全码');
+        $('#googleCodeBox').hide(); $('#securityCodeBox').show(); $('#SecurityCode').focus();
+      } else if(res==1 || res==='1'){
+        // 未设置二次验证，直接登录成功
+        if($('#remember').prop('checked')){
+          localStorage.setItem('rememberLogin','true');
+          localStorage.setItem('savedUsername',uName);
+          localStorage.setItem('savedPassword',uPwd);
+        } else {
+          localStorage.removeItem('rememberLogin');
+          localStorage.removeItem('savedUsername');
+          localStorage.removeItem('savedPassword');
+          localStorage.removeItem('savedSecurityCode');
+        }
+        layer.msg('登录成功',{icon:1,time:1000},function(){ location.href='/Home/Main'; });
+      } else { layer.msg(res,{icon:2}); }
+    }).fail(function(){ $btn.prop('disabled',false).text('下一步'); layer.msg('网络异常，请重试',{icon:2}); });
+  });
+  $('#btnBack').on('click', function(){ $('#step2').hide(); $('#step1').show(); $('#SecurityCode').val(''); $('#GoogleCode').val(''); });
+  $('#btnStep2').on('click', function(){
+    var securityCode = $('#SecurityCode').val().trim(), googleCode = $('#GoogleCode').val().trim();
+    if($('#securityCodeBox').is(':visible') && !securityCode){ layer.msg('请输入安全码',{icon:0}); return; }
+    if($('#googleCodeBox').is(':visible') && !googleCode){ layer.msg('请输入谷歌验证码',{icon:0}); return; }
+    var postData = {uName:tempUser.uName,uPwd:tempUser.uPwd,SecurityCode:securityCode,GoogleCode:googleCode};
+    var $btn=$(this); $btn.prop('disabled',true).text('登录中...');
+    $.post('/Home/CheckLoginStep2', postData, function(res){
+      if(res==1 || res==='1'){
+        if($('#remember').prop('checked')){
+          localStorage.setItem('rememberLogin','true');
+          localStorage.setItem('savedUsername',tempUser.uName);
+          localStorage.setItem('savedPassword',tempUser.uPwd);
+          localStorage.setItem('savedSecurityCode',securityCode);
+        } else {
+          localStorage.removeItem('rememberLogin'); localStorage.removeItem('savedUsername');
+          localStorage.removeItem('savedPassword'); localStorage.removeItem('savedSecurityCode');
+        }
+        layer.msg('登录成功',{icon:1,time:1000},function(){ location.href='/Home/Main'; });
+      } else { layer.msg(res||'验证失败',{icon:2}); $btn.prop('disabled',false).text('进入系统'); }
+    }).fail(function(){ $btn.prop('disabled',false).text('进入系统'); layer.msg('网络错误，请重试',{icon:2}); });
+  });
+  $(document).on('keydown', function(e){ if(e.keyCode===13){ if($('#step1').is(':visible')) $('#btnStep1').click(); else $('#btnStep2').click(); } });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>系统设置</title>
+<link rel="stylesheet" href="/layui/css/layui.css" media="all">
+</head>
+<body style="padding:20px;">
+<form class="layui-form" lay-filter="cfgForm" style="max-width:720px;">
+  <div class="layui-form-item">
+    <label class="layui-form-label">网站名称</label>
+    <div class="layui-input-block"><input name="FSiteName" class="layui-input"></div>
+  </div>
+  <div class="layui-form-item">
+    <label class="layui-form-label">网站地址</label>
+    <div class="layui-input-block"><input name="FSiteURL" class="layui-input"></div>
+  </div>
+  <div class="layui-form-item">
+    <label class="layui-form-label">关键词</label>
+    <div class="layui-input-block"><input name="FKeyWords" class="layui-input"></div>
+  </div>
+  <div class="layui-form-item">
+    <label class="layui-form-label">描述</label>
+    <div class="layui-input-block"><input name="FDescription" class="layui-input"></div>
+  </div>
+  <div class="layui-form-item">
+    <label class="layui-form-label">客服</label>
+    <div class="layui-input-block"><input name="FService" class="layui-input"></div>
+  </div>
+  <div class="layui-form-item">
+    <label class="layui-form-label">安卓地址</label>
+    <div class="layui-input-block"><input name="FAndroidUrl" class="layui-input"></div>
+  </div>
+  <div class="layui-form-item">
+    <label class="layui-form-label">苹果地址</label>
+    <div class="layui-input-block"><input name="FiOSUrl" class="layui-input"></div>
+  </div>
+  <div class="layui-form-item">
+    <label class="layui-form-label">网站状态</label>
+    <div class="layui-input-block">
+      <input type="radio" name="Websitestatus" value="0" title="正常">
+      <input type="radio" name="Websitestatus" value="1" title="维护">
+    </div>
+  </div>
+  <div class="layui-form-item">
+    <label class="layui-form-label">微信号开关</label>
+    <div class="layui-input-block">
+      <input type="radio" name="FIsWX" value="0" title="关">
+      <input type="radio" name="FIsWX" value="1" title="开">
+    </div>
+  </div>
+  <div class="layui-form-item">
+    <label class="layui-form-label">企业微信开关</label>
+    <div class="layui-input-block">
+      <input type="radio" name="FIsQyWX" value="0" title="关">
+      <input type="radio" name="FIsQyWX" value="1" title="开">
+    </div>
+  </div>
+  <div class="layui-form-item">
+    <label class="layui-form-label">公告开关</label>
+    <div class="layui-input-block">
+      <input type="radio" name="FIsGg" value="0" title="关">
+      <input type="radio" name="FIsGg" value="1" title="开">
+    </div>
+  </div>
+  <div class="layui-form-item">
+    <label class="layui-form-label">图片开关</label>
+    <div class="layui-input-block">
+      <input type="radio" name="ImageToggle" value="0" title="关">
+      <input type="radio" name="ImageToggle" value="1" title="开">
+    </div>
+  </div>
+  <div class="layui-form-item">
+    <label class="layui-form-label">维护提示</label>
+    <div class="layui-input-block"><input name="FMaintenanceTip" class="layui-input"></div>
+  </div>
+  <div class="layui-form-item layui-form-text">
+    <label class="layui-form-label">统计JS</label>
+    <div class="layui-input-block"><textarea name="FTJjs" class="layui-textarea" placeholder="统计代码"></textarea></div>
+  </div>
+  <div class="layui-form-item">
+    <div class="layui-input-block">
+      <button class="layui-btn" lay-submit lay-filter="saveCfg">保存设置</button>
+    </div>
+  </div>
+</form>
+<script src="/layui/layui.js"></script>
+<script>
+layui.use(['form','layer'], function(){
+  var form = layui.form, layer = layui.layer, $ = layui.$;
+  $.get('/Systeam/getSysConfig', function(res){
+    if(res && res.data){
+      var d = res.data;
+      form.val('cfgForm', {
+        FSiteName: d.FSiteName, FSiteURL: d.FSiteURL, FKeyWords: d.FKeyWords,
+        FDescription: d.FDescription, FService: d.FService, FAndroidUrl: d.FAndroidUrl,
+        FiOSUrl: d.FiOSUrl, Websitestatus: String(d.Websitestatus||0),
+        FIsWX: String(d.FIsWX||0), FIsQyWX: String(d.FIsQyWX||0), FIsGg: String(d.FIsGg||0),
+        ImageToggle: String(d.ImageToggle||1), FMaintenanceTip: d.FMaintenanceTip, FTJjs: d.FTJjs
+      });
+      form.render();
+    }
+  });
+  form.on('submit(saveCfg)', function(data){
+    $.post('/Systeam/saveSysConfig', data.field, function(res){
+      if(res && res.code===0){ layer.msg('保存成功',{icon:1}); } else { layer.msg((res&&res.msg)||'保存失败',{icon:2}); }
+    });
+    return false;
+  });
+});
+</script>
+</body>
+</html>

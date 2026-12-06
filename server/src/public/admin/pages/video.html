@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>视频管理</title>
+<link rel="stylesheet" href="/layui/css/layui.css" media="all">
+</head>
+<body style="padding:0;">
+<script src="/layui/layui.js"></script>
+<script>
+window.PAGE_CFG = {
+  title: '视频管理（前端 /video 开奖直播页）',
+  listUrl: '/CMS/VideoList',
+  saveUrl: '/CMS/saveVideo',
+  delUrl: '/CMS/delForumtuku',
+  searchField: 'FName',
+  searchPlaceholder: '视频标题',
+  addText: '新增视频',
+  formArea: ['520px','520px'],
+  cols: [
+    { field:'id', title:'ID', width:70 },
+    { field:'title', title:'标题', width:200 },
+    { field:'url', title:'视频/跳转地址' },
+    { field:'image', title:'封面图', width:160 },
+    { field:'sort', title:'排序', width:80 },
+    { field:'status', title:'0显示1隐藏', width:100 },
+    { fixed:'right', title:'操作', width:150, align:'center', toolbar:'#opBar' }
+  ],
+  fields: [
+    {name:'title',label:'标题'},
+    {name:'url',label:'视频/跳转地址'},
+    {name:'image',label:'封面图地址'},
+    {name:'sort',label:'排序(小靠前)'},
+    {name:'status',label:'0显示1隐藏'}
+  ]
+};
+</script>
+<script type="text/html" id="opBar">
+  <a class="layui-btn layui-btn-xs" lay-event="edit">编辑</a>
+  <a class="layui-btn layui-btn-danger layui-btn-xs" lay-event="del">删除</a>
+</script>
+<script src="/admin/common.js?v=20261205b"></script>
+</body>
+</html>

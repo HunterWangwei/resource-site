@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>号码生肖</title>
+<link rel="stylesheet" href="/layui/css/layui.css" media="all">
+</head>
+<body style="padding:0;">
+<script src="/layui/layui.js"></script>
+<script>
+window.PAGE_CFG = {
+  title: '号码生肖',
+  listUrl: '/CMS/ShengXiaoList',
+  saveUrl: '/CMS/saveShengXiao',
+  delUrl: '/CMS/delOpenTime',
+  searchField: null,
+  searchPlaceholder: '',
+  addText: '新增',
+  formArea: ["500px","520px"],
+  cols: [{ field:'id', title:'ID', width:70, align:'center'  },{ field:'year', title:'年份', width:120, align:'center'  },{ field:'zodiac', title:'生肖', width:120, align:'center'  },{ field:'numbers', title:'对应号码',  align:'center'  }, { fixed:'right', title:'操作', width:150, align:'center', toolbar:'#opBar' }],
+  fields: [{"name":"year","label":"年份"},{"name":"zodiac","label":"生肖"},{"name":"numbers","label":"对应号码(逗号分隔)"}]
+};
+</script>
+<script type="text/html" id="opBar">
+  <a class="layui-btn layui-btn-xs" lay-event="edit">编辑</a>
+  <a class="layui-btn layui-btn-danger layui-btn-xs" lay-event="del">删除</a>
+</script>
+<script src="/admin/common.js?v=20261205b"></script>
+</body>
+</html>
